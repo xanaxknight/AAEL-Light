@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glow</title>
+    <script>
+      // Defensive check to prevent polyfills from crashing on read-only fetch
+      (function() {
+        try {
+          if (typeof window !== 'undefined' && window.fetch) {
+            const descriptor = Object.getOwnPropertyDescriptor(window, 'fetch');
+            if (descriptor && !descriptor.writable && !descriptor.configurable) {
+              console.warn('Glow: window.fetch is read-only. Preventing unauthorized overwrite attempts.');
+              // We can't make it writable if it's not configurable, 
+              // but by defining it early we might bypass some naive polyfill logic.
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

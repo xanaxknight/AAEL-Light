@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__765cdea9-06de-46c3-a51f-696c0ec6d822__use_figma",
+      "Bash(npm --version)",
+      "Read(//usr/local/bin/**)",
+      "Read(//Users/hal/.nvm/versions/**)",
+      "Bash(/opt/homebrew/bin/npm install:*)",
+      "Bash(PATH=\"/opt/homebrew/bin:$PATH\" npm install)"
+    ]
+  }
+}

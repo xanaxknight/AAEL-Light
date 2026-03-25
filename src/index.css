@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  
+  --color-ios-bg: #000000;
+  --color-ios-bg2: #2C2C2E;
+  --color-ios-bg3: #3A3A3C;
+  --color-ios-bg4: #48484A;
+  --color-ios-card: rgba(44, 44, 46, 0.95);
+  --color-ios-card2: rgba(58, 58, 60, 0.8);
+  --color-ios-separator: rgba(84, 84, 88, 0.65);
+  --color-ios-label: #FFFFFF;
+  --color-ios-label2: rgba(235, 235, 245, 0.6);
+  --color-ios-label3: rgba(235, 235, 245, 0.3);
+  --color-ios-label4: rgba(235, 235, 245, 0.18);
+  --color-ios-blue: #0A84FF;
+  --color-ios-orange: #FF9F0A;
+  --color-ios-yellow: #FFD60A;
+  --color-ios-green: #30D158;
+  --color-ios-red: #FF453A;
+  --color-ios-purple: #BF5AF2;
+  --color-ios-teal: #5AC8FA;
+  --color-ios-pink: #FF375F;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    background: #000000;
+    color: var(--color-ios-label);
+    min-height: 100vh;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .glass-card {
+    position: relative;
+    border-radius: 24px;
+    background: rgba(142, 142, 142, 0.10);
+    backdrop-filter: blur(27px);
+    -webkit-backdrop-filter: blur(27px);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .glass-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    box-shadow:
+      inset -1px -1.5px 0.5px -1px rgba(255, 255, 255, 0.4),
+      inset 1px 1.5px 0.5px -1px rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+}

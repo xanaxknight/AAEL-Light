@@ -1,0 +1,5 @@
+{
+  "name": "Glow",
+  "description": "Smart Light Control App by AAEL. Features glassmorphism UI, circular color wheel, and BLE integration for the Aura smart backlight.",
+  "requestFramePermissions": []
+}
